@@ -6,14 +6,16 @@ Live at [toastbyte.studio](https://toastbyte.studio/)
 
 ## What the site contains
 
-| View      | Route            | Contents                                                                 |
-| --------- | ---------------- | ------------------------------------------------------------------------ |
-| Home      | `/`              | Positioning hero, live product status panel, email signup, product index |
-| Product   | `/product/<key>` | Per-product page: lede, numbered features, facts table, related products |
-| Studio    | `/studio`        | How the studio works, its principles, and press details                  |
-| Changelog | `/changelog`     | GitHub releases across the portfolio and this site, merged newest first  |
-| Support   | `/support`       | Contact routes for enquiries, product support and issue trackers         |
-| Privacy   | `/privacy`       | Privacy policy                                                           |
+| View             | Route               | Contents                                                                 |
+| ---------------- | ------------------- | ------------------------------------------------------------------------ |
+| Home             | `/`                 | Positioning hero, live product status panel, email signup, product index |
+| Product          | `/product/<key>`    | Per-product page: lede, numbered features, facts table, related products |
+| Studio           | `/studio`           | How the studio works, its principles, and press details                  |
+| Changelog        | `/changelog`        | GitHub releases across the portfolio and this site, merged newest first  |
+| Support          | `/support`          | Contact routes for enquiries, product support and issue trackers         |
+| Privacy          | `/privacy`          | Privacy policy                                                           |
+| ColdBoot privacy | `/coldboot/privacy` | The ColdBoot app's privacy policy. The app links here; don't move it     |
+| ColdBoot terms   | `/coldboot/terms`   | The ColdBoot app's terms of use. The app links here; don't move it       |
 
 ### Routing
 

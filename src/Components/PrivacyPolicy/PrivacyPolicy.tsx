@@ -12,10 +12,10 @@ import {
 /**
  * PrivacyPolicy component renders the privacy policy page for Toastbyte Studios.
  *
- * Covers BOTH the ColdBoot mobile application and this website. The two collect
- * very different things, and the sections below are split accordingly — the
- * app is offline-first and stores nothing server-side, while the website runs
- * analytics and keeps email signups in a database.
+ * Covers this website in full and summarises the ColdBoot app, whose full
+ * policy is its own page (Components/ColdBootLegal/ColdBootPrivacy, at
+ * /coldboot/privacy). Keep the app summary below consistent with that page;
+ * it is the one the app and its store listing link to.
  *
  * MAINTENANCE: every factual claim here was written against what the site and
  * worker actually do. If you change any of the following, re-read this file
@@ -43,7 +43,7 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
         <PageHeader>
           <h1>Privacy Policy</h1>
         </PageHeader>
-        <LastUpdated>Last updated: October 2026</LastUpdated>
+        <LastUpdated>Last updated: December 2026</LastUpdated>
 
         <Paragraph>
           Toastbyte Studios (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;)
@@ -61,36 +61,28 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
 
         <SectionTitle>1. The ColdBoot App</SectionTitle>
         <Paragraph>
-          <strong>Information you provide:</strong> We do not require account
-          registration. Any data you enter into ColdBoot (such as saved
-          preferences or bookmarked guides) is stored locally on your device and
-          is not transmitted to our servers.
+          ColdBoot has no accounts, ads, analytics or tracking. What you create
+          in it stays on your device, and we do not collect or sell your
+          personal data. The only personal data we receive is the name and email
+          address Apple shares when we invite someone to test a beta through
+          TestFlight, with any feedback they choose to send.
         </Paragraph>
         <Paragraph>
-          <strong>Device information:</strong> We may collect anonymized,
-          non-identifiable device information (such as device type and operating
-          system version) solely to improve app performance and compatibility.
+          A few features use free public services when you use them, and send
+          only what they need: OpenFreeMap receives the map areas you view or
+          download; OpenStreetMap Nominatim receives a map&apos;s centre once,
+          when you start downloading it, to suggest a name; Open Food Facts
+          receives a barcode you scan that ColdBoot doesn&apos;t recognise; and
+          our server, coldboot.app, receives only the 10-by-10-degree area you
+          are in for the Seasonal Outlook, and keeps no record of it.
         </Paragraph>
         <Paragraph>
-          <strong>Location data:</strong> ColdBoot may request access to your
-          device&apos;s location to provide location-relevant survival and
-          emergency information. This data is used only on-device and is never
-          transmitted to our servers.
-        </Paragraph>
-        <Paragraph>
-          <strong>Device sensors:</strong> ColdBoot may access device sensors
-          (such as compass, barometer, or accelerometer) to power offline
-          navigation and utility features. Sensor data is processed locally and
-          is never stored or transmitted.
-        </Paragraph>
-        <Paragraph>
-          <strong>Purchase information:</strong> If you purchase the Pro unlock,
-          the transaction is processed entirely by Apple App Store or Google
-          Play. We do not receive or store your payment details.
-        </Paragraph>
-        <Paragraph>
-          The App does not use analytics and does not send your activity to us
-          or to anyone else.
+          The full ColdBoot policy, including every permission the app asks for,
+          is the{' '}
+          <ContactLink href="/coldboot/privacy">
+            ColdBoot Privacy Policy
+          </ContactLink>
+          .
         </Paragraph>
 
         <SectionTitle>2. This Website</SectionTitle>
@@ -152,8 +144,6 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
         <Paragraph>
           • Provide and improve the functionality of ColdBoot and the Site
           <br />
-          • Ensure compatibility across devices and operating system versions
-          <br />
           • Understand which parts of the Site are useful
           <br />
           • Contact you about a product you asked to hear about
@@ -170,10 +160,13 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
           parties.
         </Paragraph>
         <Paragraph>
-          <strong>For the App:</strong> the only third parties involved are
-          Apple (App Store) and Google (Google Play) for payment processing when
-          you purchase the Pro unlock. These transactions are governed by their
-          respective privacy policies.
+          <strong>For the App:</strong> the services listed in section 1, each
+          under its own privacy policy, and Apple and Google, which distribute
+          the App. The{' '}
+          <ContactLink href="/coldboot/privacy">
+            ColdBoot Privacy Policy
+          </ContactLink>{' '}
+          has the details.
         </Paragraph>
         <Paragraph>
           <strong>For the Site:</strong> Cloudflare provides our hosting, our

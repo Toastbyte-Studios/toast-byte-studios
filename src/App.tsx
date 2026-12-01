@@ -11,6 +11,8 @@ import Studio from './Components/Studio/Studio';
 import Changelog from './Components/Changelog/Changelog';
 import Support from './Components/Support/Support';
 import PrivacyPolicy from './Components/PrivacyPolicy/PrivacyPolicy';
+import ColdBootPrivacy from './Components/ColdBootLegal/ColdBootPrivacy';
+import ColdBootTerms from './Components/ColdBootLegal/ColdBootTerms';
 import NotFound from './Components/NotFound/NotFound';
 import Footer from './Components/Footer/Footer';
 import AnalyticsConsentBanner from './Components/AnalyticsConsentBanner/AnalyticsConsentBanner';
@@ -127,6 +129,10 @@ function App({ initialPath }: AppProps = {}): JSX.Element {
         return <Support />;
       case 'privacy':
         return <PrivacyPolicy />;
+      case 'coldbootPrivacy':
+        return <ColdBootPrivacy />;
+      case 'coldbootTerms':
+        return <ColdBootTerms />;
       case 'notFound':
         return <NotFound />;
       default:

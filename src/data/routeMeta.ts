@@ -54,8 +54,27 @@ const STATIC_META: Record<string, PageMeta> = {
   privacy: {
     title: 'Privacy Policy | Toastbyte Studios',
     description:
-      'Privacy policy for the ColdBoot app and the toastbyte.studio website, by Toastbyte Studios.',
+      'Privacy policy for the toastbyte.studio website, with a summary for the ColdBoot app.',
   },
+  coldbootPrivacy: {
+    title: 'ColdBoot Privacy Policy | Toastbyte Studios',
+    description:
+      'What the ColdBoot app keeps on your device, which permissions it asks for, and exactly what its few online features send.',
+  },
+  coldbootTerms: {
+    title: 'ColdBoot Terms of Use | Toastbyte Studios',
+    description:
+      'Terms of use for the ColdBoot app: safety, accuracy, licence and data credits.',
+  },
+};
+
+/**
+ * Paths for static views that aren't served at `/<view>`. The ColdBoot app
+ * links to both of these, so they must not change.
+ */
+const STATIC_PATHS: Record<string, string> = {
+  coldbootPrivacy: '/coldboot/privacy',
+  coldbootTerms: '/coldboot/terms',
 };
 
 /**
@@ -100,7 +119,7 @@ const ROUTE_META: RouteMeta[] = [
   ...Object.entries(STATIC_META)
     .filter(([view]) => view !== 'notFound')
     .map(([view, meta]) => ({
-      path: `/${view}`,
+      path: STATIC_PATHS[view] ?? `/${view}`,
       ...meta,
     })),
 ];
