@@ -154,13 +154,23 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           send. We use them only to run the beta and fix problems.
         </Paragraph>
 
-        <SectionTitle>5. Sharing and sale</SectionTitle>
+        <SectionTitle>5. Purchases</SectionTitle>
+        <Paragraph>
+          ColdBoot is free, with an optional one-time Pro unlock. If you buy it,
+          Apple or Google handles the payment under their own terms and privacy
+          policies. We never receive your card or payment details. The app
+          learns only that the unlock was bought, so it can turn Pro features
+          on, and we receive the sales reports Apple and Google give every
+          developer.
+        </Paragraph>
+
+        <SectionTitle>6. Sharing and sale</SectionTitle>
         <Paragraph>
           We do not sell, rent or trade personal information, and we do not use
           it for advertising or profiling.
         </Paragraph>
 
-        <SectionTitle>6. Deleting your data</SectionTitle>
+        <SectionTitle>7. Deleting your data</SectionTitle>
         <Paragraph>
           There is no account to delete. Uninstalling ColdBoot removes
           everything it stored on your device. Delete any backup files you
@@ -168,20 +178,20 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           gone too.
         </Paragraph>
 
-        <SectionTitle>7. Children</SectionTitle>
+        <SectionTitle>8. Children</SectionTitle>
         <Paragraph>
           ColdBoot is not directed at children under 13, and we do not knowingly
           collect personal information from them.
         </Paragraph>
 
-        <SectionTitle>8. Changes</SectionTitle>
+        <SectionTitle>9. Changes</SectionTitle>
         <Paragraph>
           If ColdBoot starts handling data differently, we will update this page
           and its date, and the app&apos;s Help &gt; Privacy Policy, before the
           change ships.
         </Paragraph>
 
-        <SectionTitle>9. Contact</SectionTitle>
+        <SectionTitle>10. Contact</SectionTitle>
         <Paragraph>
           Questions about this policy:{' '}
           <ContactLink href="mailto:support@toastbyte.studio">

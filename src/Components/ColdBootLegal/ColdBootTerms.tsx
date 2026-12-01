@@ -85,7 +85,15 @@ const ColdBootTerms: React.FC = (): JSX.Element => {
           the extent that agreement allows.
         </Paragraph>
 
-        <SectionTitle>5. Data from others</SectionTitle>
+        <SectionTitle>5. Pro unlock</SectionTitle>
+        <Paragraph>
+          ColdBoot is free, with an optional one-time Pro unlock sold through
+          the App Store or Google Play. The store&apos;s own terms cover payment
+          and refunds. A purchase unlocks Pro on devices signed in to the same
+          store account, and can be restored from the app if you reinstall.
+        </Paragraph>
+
+        <SectionTitle>6. Data from others</SectionTitle>
         <Paragraph>
           Some of what ColdBoot shows comes from others, under their own
           licences:
@@ -101,14 +109,14 @@ const ColdBootTerms: React.FC = (): JSX.Element => {
           Attributions.
         </Paragraph>
 
-        <SectionTitle>6. Test versions</SectionTitle>
+        <SectionTitle>7. Test versions</SectionTitle>
         <Paragraph>
           Beta versions, such as those on TestFlight, are unfinished. They may
           contain bugs, lose data or change without notice, so keep a backup of
           anything you can&apos;t afford to lose.
         </Paragraph>
 
-        <SectionTitle>7. No warranty</SectionTitle>
+        <SectionTitle>8. No warranty</SectionTitle>
         <Paragraph>
           ColdBoot is provided &quot;as is&quot; and &quot;as available&quot;,
           without warranties of any kind, express or implied, including fitness
@@ -116,7 +124,7 @@ const ColdBootTerms: React.FC = (): JSX.Element => {
           feature will always be available, accurate or free of errors.
         </Paragraph>
 
-        <SectionTitle>8. Limitation of liability</SectionTitle>
+        <SectionTitle>9. Limitation of liability</SectionTitle>
         <Paragraph>
           To the fullest extent permitted by law, Toastbyte Studios, LLC is not
           liable for any loss or harm arising from your use of, or reliance on,
@@ -124,20 +132,20 @@ const ColdBootTerms: React.FC = (): JSX.Element => {
           all apply to you.
         </Paragraph>
 
-        <SectionTitle>9. Changes and ending</SectionTitle>
+        <SectionTitle>10. Changes and ending</SectionTitle>
         <Paragraph>
           We may update these terms. We&apos;ll post changes here with a new
           date, and continuing to use ColdBoot after that means you accept them.
           You can stop at any time by uninstalling the app.
         </Paragraph>
 
-        <SectionTitle>10. Governing law</SectionTitle>
+        <SectionTitle>11. Governing law</SectionTitle>
         <Paragraph>
           These terms are governed by the laws of the State of Nevada, USA,
           except where the law of the country you live in says otherwise.
         </Paragraph>
 
-        <SectionTitle>11. Contact</SectionTitle>
+        <SectionTitle>12. Contact</SectionTitle>
         <Paragraph>
           Questions about these terms:{' '}
           <ContactLink href="mailto:support@toastbyte.studio">

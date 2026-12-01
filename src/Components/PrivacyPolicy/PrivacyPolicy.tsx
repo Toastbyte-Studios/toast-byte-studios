@@ -162,7 +162,8 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
         <Paragraph>
           <strong>For the App:</strong> the services listed in section 1, each
           under its own privacy policy, and Apple and Google, which distribute
-          the App. The{' '}
+          the App and process payment if you buy the optional Pro unlock. We
+          never receive your payment details. The{' '}
           <ContactLink href="/coldboot/privacy">
             ColdBoot Privacy Policy
           </ContactLink>{' '}
