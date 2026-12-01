@@ -62,8 +62,10 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
         <SectionTitle>1. The ColdBoot App</SectionTitle>
         <Paragraph>
           ColdBoot has no accounts, ads, analytics or tracking. What you create
-          in it stays on your device, and we do not collect, receive or sell
-          your personal data.
+          in it stays on your device, and we do not collect or sell your
+          personal data. The only personal data we receive is the name and email
+          address Apple shares when we invite someone to test a beta through
+          TestFlight, with any feedback they choose to send.
         </Paragraph>
         <Paragraph>
           A few features use free public services when you use them, and send

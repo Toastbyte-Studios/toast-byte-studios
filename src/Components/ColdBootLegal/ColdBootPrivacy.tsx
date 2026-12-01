@@ -45,7 +45,8 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           In short: ColdBoot has no accounts, ads, analytics or tracking. What
           you create stays on your device. A few features use free public
           services when you use them, and send only what those features need. We
-          do not collect, receive or sell your personal data.
+          do not collect or sell your personal data, and the only personal data
+          we receive is what Apple shares about beta testers (section 4).
         </Paragraph>
 
         <SectionTitle>1. What stays on your device</SectionTitle>
