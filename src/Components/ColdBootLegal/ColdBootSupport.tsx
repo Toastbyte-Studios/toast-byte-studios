@@ -90,7 +90,7 @@ const ColdBootSupport: React.FC = (): JSX.Element => {
           emergency, including all reference content, stays free. ColdBoot Pro
           is a one-time purchase, not a subscription, that unlocks planning
           tools and higher limits such as more offline map areas. It works
-          offline, never expires and can be shared through Family Sharing.
+          offline, never expires and can be shared on iOS through Family Sharing.
         </Paragraph>
 
         <SectionTitle>How do I restore my Pro purchase?</SectionTitle>
@@ -98,8 +98,8 @@ const ColdBootSupport: React.FC = (): JSX.Element => {
           On a new phone, or after reinstalling, open{' '}
           <strong>Settings &gt; ColdBoot Pro</strong> and tap{' '}
           <strong>Restore Purchases</strong>. Sign in with the same Apple ID or
-          Google account you bought it with. If you are in a Family Sharing
-          group with the buyer, Restore Purchases unlocks it for you too.
+          Google account you bought it with. On iOS, if you are in a Family
+          Sharing group with the buyer, Restore Purchases unlocks it for you too.
         </Paragraph>
         <Paragraph>
           If Restore Purchases does not unlock Pro, email us with the date of
