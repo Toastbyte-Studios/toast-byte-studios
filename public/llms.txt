@@ -24,6 +24,7 @@ Two things worth knowing before following any link below.
 - [Privacy Policy](https://toastbyte.studio/privacy): Privacy policy for this site, with a summary for the ColdBoot app.
 - [ColdBoot Privacy Policy](https://toastbyte.studio/coldboot/privacy): What the ColdBoot app keeps on the device and what its online features send.
 - [ColdBoot Terms of Use](https://toastbyte.studio/coldboot/terms): Terms for using the ColdBoot app.
+- [ColdBoot Support](https://toastbyte.studio/coldboot/support): How to contact support for the ColdBoot app, use it offline, back up data and restore ColdBoot Pro.
 
 ## Contact
 
