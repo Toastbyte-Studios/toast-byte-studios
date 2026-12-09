@@ -11,6 +11,7 @@ type View =
   | 'privacy'
   | 'coldbootPrivacy'
   | 'coldbootTerms'
+  | 'coldbootSupport'
   | 'notFound';
 
 interface Route {
@@ -48,8 +49,9 @@ const parseSegments = (path: string): Route => {
       return !tail ? { view: 'support', product: PRODUCTS[0].key } : notFound;
     case 'privacy':
       return !tail ? { view: 'privacy', product: PRODUCTS[0].key } : notFound;
-    // The ColdBoot app links to these two from Help, so their paths are
-    // fixed: changing one breaks the link in every installed copy.
+    // The ColdBoot app links to privacy and terms from Help, and the store
+    // listings use support as their Support URL, so these paths are fixed:
+    // changing one breaks the link in every installed copy or listing.
     case 'coldboot':
       if (remaining.length) return notFound;
       if (tail === 'privacy') {
@@ -57,6 +59,9 @@ const parseSegments = (path: string): Route => {
       }
       if (tail === 'terms') {
         return { view: 'coldbootTerms', product: PRODUCTS[0].key };
+      }
+      if (tail === 'support') {
+        return { view: 'coldbootSupport', product: PRODUCTS[0].key };
       }
       return notFound;
     default:

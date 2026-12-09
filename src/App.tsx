@@ -13,6 +13,7 @@ import Support from './Components/Support/Support';
 import PrivacyPolicy from './Components/PrivacyPolicy/PrivacyPolicy';
 import ColdBootPrivacy from './Components/ColdBootLegal/ColdBootPrivacy';
 import ColdBootTerms from './Components/ColdBootLegal/ColdBootTerms';
+import ColdBootSupport from './Components/ColdBootLegal/ColdBootSupport';
 import NotFound from './Components/NotFound/NotFound';
 import Footer from './Components/Footer/Footer';
 import AnalyticsConsentBanner from './Components/AnalyticsConsentBanner/AnalyticsConsentBanner';
@@ -133,6 +134,8 @@ function App({ initialPath }: AppProps = {}): JSX.Element {
         return <ColdBootPrivacy />;
       case 'coldbootTerms':
         return <ColdBootTerms />;
+      case 'coldbootSupport':
+        return <ColdBootSupport />;
       case 'notFound':
         return <NotFound />;
       default:

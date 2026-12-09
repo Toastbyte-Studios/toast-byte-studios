@@ -66,15 +66,21 @@ const STATIC_META: Record<string, PageMeta> = {
     description:
       'Terms of use for the ColdBoot app: safety, accuracy, licence and data credits.',
   },
+  coldbootSupport: {
+    title: 'ColdBoot Support | Toastbyte Studios',
+    description:
+      'Get help with the ColdBoot app: contact support, use it offline, back up your data, and restore ColdBoot Pro.',
+  },
 };
 
 /**
  * Paths for static views that aren't served at `/<view>`. The ColdBoot app
- * links to both of these, so they must not change.
+ * and its store listings link to these, so they must not change.
  */
 const STATIC_PATHS: Record<string, string> = {
   coldbootPrivacy: '/coldboot/privacy',
   coldbootTerms: '/coldboot/terms',
+  coldbootSupport: '/coldboot/support',
 };
 
 /**
