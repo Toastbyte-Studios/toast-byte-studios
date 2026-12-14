@@ -43,14 +43,16 @@ Each entry carries a `verified` flag indicating whether its copy and figures hav
 | Product     | Key        | Status         | `verified` |
 | ----------- | ---------- | -------------- | ---------- |
 | GitAll      | `gitall`   | Live           | ✅ yes     |
-| ColdBoot    | `coldboot` | In Development | ❌ no      |
+| ColdBoot    | `coldboot` | Live on iOS    | ✅ yes     |
 | Alley Admin | `alley`    | In Development | ❌ no      |
 
-**GitAll** ([gitall.app](https://gitall.app) · [repo](https://github.com/Toastbyte-Studios/git-all)) is the one confirmed entry: a free, no-login web tool that merges contribution graphs from GitHub, GitLab, Bitbucket and Gitea/Forgejo into a single heatmap.
+**GitAll** ([gitall.app](https://gitall.app) · [repo](https://github.com/Toastbyte-Studios/git-all)) is a free, no-login web tool that merges contribution graphs from GitHub, GitLab, Bitbucket and Gitea/Forgejo into a single heatmap.
 
-**ColdBoot** ([coldboot.app](https://coldboot.app) · [repo](https://github.com/Toastbyte-Studios/ColdBoot)), formerly TOAST, and **Alley Admin** are described in the catalog, but their entries are placeholder copy carried over from the design comp and are flagged `verified: false`. Their prose reads as real, so treat every figure, version string and status line in those two entries as unconfirmed until the flag is flipped. This README deliberately does not repeat those claims.
+**ColdBoot** ([coldboot.app](https://coldboot.app)), formerly TOAST, is an offline-first preparedness app, free with a one-time Pro unlock. Its source is private, so its entry has no `repo`. Its copy was checked against the app at v1.28.0; re-check it when the app adds or drops a tool.
 
-A product whose `repo` points at the organisation root rather than a specific repository is skipped by the changelog.
+**Alley Admin** is described in the catalog, but its entry is placeholder copy carried over from the design comp and is flagged `verified: false`. Its prose reads as real, so treat every figure, version string and status line in it as unconfirmed until the flag is flipped. This README deliberately does not repeat those claims.
+
+A product with no `repo`, or whose `repo` points at the organisation root rather than a specific repository, is skipped by the changelog and shows no source link.
 
 The old `/product/toast` URL 301-redirects to `/product/coldboot` (see `public/_redirects`), and `#/product/toast` resolves through `LEGACY_PRODUCT_KEYS` in the catalog.
 

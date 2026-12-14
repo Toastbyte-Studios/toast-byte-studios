@@ -3,9 +3,9 @@ import type { Product, Principle, Contact } from '../types/catalog';
 /**
  * The studio product catalog.
  *
- * NOTE ON ACCURACY: entries carry a `verified` flag. Only GitAll has been
- * confirmed accurate. ColdBoot and Alley Admin are placeholder copy carried
- * over from the design comp — the prose reads as real, so check every figure,
+ * NOTE ON ACCURACY: entries carry a `verified` flag. GitAll and ColdBoot
+ * have been confirmed accurate. Alley Admin is placeholder copy carried over
+ * from the design comp — the prose reads as real, so check every figure,
  * version string and status line before launch.
  *
  * Each product's `status` is the single source of truth for that product's
@@ -73,16 +73,20 @@ const RAW_PRODUCTS: Product[] = [
     // only spelling that stands out.
     name: 'ColdBoot',
     dot: '#C4622D',
-    status: 'In Development',
-    kind: 'Preparedness · iOS & Android',
+    status: 'Live on iOS',
+    kind: 'Preparedness · iOS, Android soon',
     domain: 'coldboot.app',
     site: 'https://coldboot.app',
-    repo: 'https://github.com/Toastbyte-Studios/ColdBoot',
+    // No repo: ColdBoot's source is private, so there's no public repo to
+    // link or read releases from.
     blurb:
       'An offline-first preparedness app with maps, guides, references and field utilities that keep working with no signal.',
-    meta: '{status} · offline-first',
+    meta: '{status} · Android coming soon',
     lede: 'An offline-first emergency preparedness toolkit for hikers, preppers and anyone who would rather be ready. Maps, guides, references and utilities that keep working when the network does not.',
     shot: 'screenshot: offline map view',
+    // Apple ID 6815011151 from App Store Connect (App Information → Apple ID).
+    // Same link as coldboot.app; check it opens the live listing before launch.
+    appStore: 'https://apps.apple.com/app/id6815011151',
     screenshot: {
       light: '/assets/images/ColdBootHomeLight.webp',
       dark: '/assets/images/ColdBootHomeDark.webp',
@@ -91,33 +95,37 @@ const RAW_PRODUCTS: Product[] = [
       height: 1558,
     },
     features: [
+      // Checked against the ColdBoot app at v1.28.0: constants.ts for the
+      // tools, src/data/*.json for the 199 reference guides, and
+      // services/proConfig.ts for what Pro adds.
       {
         n: '01',
         title: 'Offline maps',
-        body: 'Download regions ahead of time and navigate with no connection at all.',
+        body: 'Download map areas while you have signal, then navigate with compass, waypoints and track recording with none.',
       },
       {
         n: '02',
         title: 'Field references',
-        body: 'Ham radio bands, knots, first aid, signalling — stored on device and searchable.',
+        body: 'Nearly 200 guides on first aid, survival, knots and weather, plus radio frequencies, Morse code and ground-to-air signals — stored on device and searchable.',
       },
       {
         n: '03',
         title: 'Utilities',
-        body: 'The small tools you actually reach for in the field, gathered in one place.',
+        body: 'Flashlight with SOS, digital whistle, unit conversion, grid references and sun times, gathered in one place.',
       },
       {
         n: '04',
         title: 'Nothing to sign into',
-        body: 'Kit lists and downloaded regions stay on the device.',
+        body: 'No account. Notes, checklists, supplies and downloaded maps stay on the device, and backups are files you keep.',
       },
     ],
     facts: [
-      { k: 'Platform', v: 'iOS · Android' },
+      { k: 'Platform', v: 'iOS · Android soon' },
+      { k: 'Price', v: 'Free · one-time Pro unlock' },
       { k: 'Connectivity', v: 'Offline-first' },
       { k: 'Account', v: 'Not required' },
     ],
-    verified: false,
+    verified: true,
   },
   {
     // PLACEHOLDER COPY — confirm before launch.

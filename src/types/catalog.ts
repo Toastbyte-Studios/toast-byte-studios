@@ -49,7 +49,12 @@ interface Product {
   kind: string;
   domain: string;
   site: string;
-  repo: string;
+  /**
+   * Public GitHub repo. Left out for a product whose source is private: the
+   * product page then shows no "Source on GitHub" button, and the changelog
+   * doesn't try to read its releases.
+   */
+  repo?: string;
   /** One-paragraph summary used on the home index. */
   blurb: string;
   /** Short meta line, e.g. 'Free · no login · v1.37.1'. */
@@ -62,6 +67,11 @@ interface Product {
   embed?: ProductEmbed;
   /** Screenshot that replaces the placeholder when present (and no embed). */
   screenshot?: ProductScreenshot;
+  /**
+   * App Store page for a product that ships on iOS. When present, the product
+   * page leads with a download button and the home card adds an App Store link.
+   */
+  appStore?: string;
   features: ProductFeature[];
   facts: ProductFact[];
   /**

@@ -122,6 +122,15 @@ const Home: React.FC = (): JSX.Element => {
               >
                 {product.domain}
               </DomainLink>
+              {product.appStore && (
+                <DomainLink
+                  href={product.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  App Store
+                </DomainLink>
+              )}
             </ProductActions>
           </ProductCard>
         ))}
