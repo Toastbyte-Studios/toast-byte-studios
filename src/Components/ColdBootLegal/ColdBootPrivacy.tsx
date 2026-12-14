@@ -84,8 +84,9 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           of the services in section 4.
           <br />• It is included in the backups you export from Settings, which
           are not encrypted.
-          <br />• It leaves your device only if you tap Share on the Medical ID
-          screen, and then it goes only where you send it.
+          <br />• Apart from those backups and your device&apos;s own backups
+          (section 1), it leaves your device only if you tap Share on the
+          Medical ID screen, and then it goes only where you send it.
           <br />• You can remove it at any time from the Medical ID screen.
           Backups you saved earlier keep their copy.
         </Paragraph>
