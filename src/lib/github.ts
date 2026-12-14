@@ -35,11 +35,12 @@ interface RawGithubRelease {
 
 /**
  * Product repos to pull releases from, derived from the product catalog so
- * this list never drifts out of sync with it. A product whose `repo` points
- * at the org root rather than a specific repo (no public repo yet) is skipped.
+ * this list never drifts out of sync with it. A product with no `repo`, or
+ * whose `repo` points at the org root rather than a specific repo (no public
+ * repo yet), is skipped.
  */
 const PRODUCT_RELEASE_SOURCES: ReleaseSource[] = PRODUCTS.flatMap((product) => {
-  const match = product.repo.match(REPO_URL_PATTERN);
+  const match = product.repo?.match(REPO_URL_PATTERN);
   if (!match) return [];
   return [{ owner: match[1], repo: match[2], product: product.name }];
 });
