@@ -49,7 +49,12 @@ interface Product {
   kind: string;
   domain: string;
   site: string;
-  repo: string;
+  /**
+   * Public GitHub repo. Left out for a product whose source is private: the
+   * product page then shows no "Source on GitHub" button, and the changelog
+   * doesn't try to read its releases.
+   */
+  repo?: string;
   /** One-paragraph summary used on the home index. */
   blurb: string;
   /** Short meta line, e.g. 'Free · no login · v1.37.1'. */
