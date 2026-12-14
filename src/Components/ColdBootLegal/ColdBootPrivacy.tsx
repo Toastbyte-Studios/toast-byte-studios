@@ -18,7 +18,10 @@ import {
  * permission and every outside service the app calls. When that text
  * changes, change this page in the same release, and the reverse. The
  * coldboot.app paragraph also relies on coldboot-web keeping its Worker's
- * invocation logs off (wrangler.jsonc).
+ * invocation logs off (wrangler.jsonc). The health section was written
+ * against ColdBoot's stores/MedicalIdStore.ts (device only, in backups,
+ * shared only from its Share button) and the absence of any HealthKit or
+ * Health Connect code; re-check it if either changes.
  *
  * @component
  * @returns {JSX.Element} The rendered ColdBoot privacy policy.
@@ -30,7 +33,7 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
         <PageHeader>
           <h1>ColdBoot Privacy Policy</h1>
         </PageHeader>
-        <LastUpdated>Last updated: 1 December 2026</LastUpdated>
+        <LastUpdated>Last updated: 14 December 2026</LastUpdated>
 
         <Paragraph>
           This policy covers the ColdBoot app for iOS and Android, made by
@@ -42,19 +45,21 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           .
         </Paragraph>
         <Paragraph>
-          In short: ColdBoot has no accounts, ads, analytics or tracking. What
-          you create stays on your device. A few features use free public
-          services when you use them, and send only what those features need. We
-          do not collect or sell your personal data, and the only personal data
-          we receive is what Apple shares about beta testers (section 4).
+          In short: ColdBoot has no accounts or ads, and contains no analytics,
+          crash-reporting or tracking code. What you create stays on your
+          device, including any health details you add to your Medical ID. A few
+          features use free public services when you use them, and send only
+          what those features need. We do not collect or sell your personal
+          data. Apple and Google may pass some information to us, described in
+          section 5.
         </Paragraph>
 
         <SectionTitle>1. What stays on your device</SectionTitle>
         <Paragraph>
           Your notes, photos and voice logs, checklists, pantry and inventory,
-          emergency plan and contacts, GPS trails and waypoints, offline maps
-          and settings are stored only on your device. We have no server copy
-          and cannot see them.
+          emergency plan and contacts, Medical ID, GPS trails and waypoints,
+          barometer readings, offline maps and settings are stored only on your
+          device. We have no server copy and cannot see them.
         </Paragraph>
         <Paragraph>
           <strong>Backups</strong> are files you export from Settings and keep
@@ -67,7 +72,30 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           Those are handled by Apple or Google, not by us.
         </Paragraph>
 
-        <SectionTitle>2. Permissions</SectionTitle>
+        <SectionTitle>2. Health information</SectionTitle>
+        <Paragraph>
+          The Emergency Planner includes a <strong>Medical ID</strong>: your
+          name, date of birth, blood type, allergies, medications, conditions
+          and any other notes you choose to add, so a responder or a companion
+          can read them off your phone. Every field is optional.
+        </Paragraph>
+        <Paragraph>
+          • It is stored only on your device. It is never sent to us or to any
+          of the services in section 4.
+          <br />• It is included in the backups you export from Settings, which
+          are not encrypted.
+          <br />• It leaves your device only if you tap Share on the Medical ID
+          screen, and then it goes only where you send it.
+          <br />• You can remove it at any time from the Medical ID screen.
+          Backups you saved earlier keep their copy.
+        </Paragraph>
+        <Paragraph>
+          ColdBoot does not read from or write to Apple Health or Google Health
+          Connect. Its first aid and health reference is built into the app, so
+          reading it sends nothing to anyone.
+        </Paragraph>
+
+        <SectionTitle>3. Permissions</SectionTitle>
         <Paragraph>
           ColdBoot asks for a permission only when a feature needs it, and you
           can change any of them at any time in your device settings:
@@ -83,9 +111,12 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           <br />• <strong>Contacts</strong>: choosing emergency contacts. Only
           the contacts you pick are saved, and only on your device.
           <br />• <strong>Motion sensors</strong>: the barometer.
+          <br />• <strong>Notifications</strong>: trip check-ins and the
+          reminders you turn on. They are scheduled on your device; nothing is
+          sent to it from a server.
         </Paragraph>
 
-        <SectionTitle>3. Features that go online</SectionTitle>
+        <SectionTitle>4. Features that go online</SectionTitle>
         <Paragraph>
           Nearly every tool works with no signal. These features contact a
           service when you use them, and send only what is listed:
@@ -139,13 +170,21 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           position filled in. Nothing is sent until you choose the recipients
           and tap Send, and it goes to them, not to us.
         </Paragraph>
-
-        <SectionTitle>4. Information from Apple and Google</SectionTitle>
         <Paragraph>
-          If you have chosen in your device settings to share analytics with app
-          developers, Apple or Google may give us crash reports and usage
-          statistics about ColdBoot. These come to us in a form that does not
-          identify you.
+          <strong>ColdBoot Pro</strong> is bought through the App Store or
+          Google Play, which handle the payment under their own terms. When the
+          app opens, it asks the store whether your account owns Pro and keeps
+          the answer on your device, so Pro works offline. We do not receive
+          your payment details.
+        </Paragraph>
+
+        <SectionTitle>5. Information from Apple and Google</SectionTitle>
+        <Paragraph>
+          ColdBoot itself contains no analytics or crash-reporting code.
+          Separately, if you have chosen in your device settings to share
+          analytics with app developers, Apple or Google may give us crash
+          reports and usage statistics about ColdBoot. These come to us in a
+          form that does not identify you.
         </Paragraph>
         <Paragraph>
           If you test ColdBoot through TestFlight, Apple shares with us the name
@@ -154,13 +193,13 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           send. We use them only to run the beta and fix problems.
         </Paragraph>
 
-        <SectionTitle>5. Sharing and sale</SectionTitle>
+        <SectionTitle>6. Sharing and sale</SectionTitle>
         <Paragraph>
           We do not sell, rent or trade personal information, and we do not use
-          it for advertising or profiling.
+          it, health information included, for advertising or profiling.
         </Paragraph>
 
-        <SectionTitle>6. Deleting your data</SectionTitle>
+        <SectionTitle>7. Deleting your data</SectionTitle>
         <Paragraph>
           There is no account to delete. Uninstalling ColdBoot removes
           everything it stored on your device. Delete any backup files you
@@ -168,20 +207,20 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           gone too.
         </Paragraph>
 
-        <SectionTitle>7. Children</SectionTitle>
+        <SectionTitle>8. Children</SectionTitle>
         <Paragraph>
           ColdBoot is not directed at children under 13, and we do not knowingly
           collect personal information from them.
         </Paragraph>
 
-        <SectionTitle>8. Changes</SectionTitle>
+        <SectionTitle>9. Changes</SectionTitle>
         <Paragraph>
           If ColdBoot starts handling data differently, we will update this page
           and its date, and the app&apos;s Help &gt; Privacy Policy, before the
           change ships.
         </Paragraph>
 
-        <SectionTitle>9. Contact</SectionTitle>
+        <SectionTitle>10. Contact</SectionTitle>
         <Paragraph>
           Questions about this policy:{' '}
           <ContactLink href="mailto:support@toastbyte.studio">
