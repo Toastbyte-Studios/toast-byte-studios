@@ -73,16 +73,19 @@ const RAW_PRODUCTS: Product[] = [
     // only spelling that stands out.
     name: 'ColdBoot',
     dot: '#C4622D',
-    status: 'In Development',
-    kind: 'Preparedness · iOS & Android',
+    status: 'Live on iOS',
+    kind: 'Preparedness · iOS, Android soon',
     domain: 'coldboot.app',
     site: 'https://coldboot.app',
     repo: 'https://github.com/Toastbyte-Studios/ColdBoot',
     blurb:
       'An offline-first preparedness app with maps, guides, references and field utilities that keep working with no signal.',
-    meta: '{status} · offline-first',
+    meta: '{status} · Android coming soon',
     lede: 'An offline-first emergency preparedness toolkit for hikers, preppers and anyone who would rather be ready. Maps, guides, references and utilities that keep working when the network does not.',
     shot: 'screenshot: offline map view',
+    // Apple ID 6815011151 from App Store Connect (App Information → Apple ID).
+    // Same link as coldboot.app; check it opens the live listing before launch.
+    appStore: 'https://apps.apple.com/app/id6815011151',
     screenshot: {
       light: '/assets/images/ColdBootHomeLight.webp',
       dark: '/assets/images/ColdBootHomeDark.webp',
@@ -113,7 +116,7 @@ const RAW_PRODUCTS: Product[] = [
       },
     ],
     facts: [
-      { k: 'Platform', v: 'iOS · Android' },
+      { k: 'Platform', v: 'iOS · Android soon' },
       { k: 'Connectivity', v: 'Offline-first' },
       { k: 'Account', v: 'Not required' },
     ],

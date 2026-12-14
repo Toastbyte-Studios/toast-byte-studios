@@ -62,6 +62,11 @@ interface Product {
   embed?: ProductEmbed;
   /** Screenshot that replaces the placeholder when present (and no embed). */
   screenshot?: ProductScreenshot;
+  /**
+   * App Store page for a product that ships on iOS. When present, the product
+   * page leads with a download button and the home card adds an App Store link.
+   */
+  appStore?: string;
   features: ProductFeature[];
   facts: ProductFact[];
   /**

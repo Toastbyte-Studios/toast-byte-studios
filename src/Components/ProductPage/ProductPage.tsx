@@ -31,9 +31,10 @@ interface ProductPageProps {
 }
 
 /**
- * ProductPage renders a single product: its lede and links, a numbered feature
- * list, a facts table, a live embed, screenshot or screenshot placeholder, and
- * links to the rest of the portfolio.
+ * ProductPage renders a single product: its lede and links (led by an App
+ * Store button for a product that has one), a numbered feature list, a facts
+ * table, a live embed, screenshot or screenshot placeholder, and links to the
+ * rest of the portfolio.
  *
  * @component
  * @param {ProductPageProps} props - The product key to render.
@@ -58,11 +59,21 @@ const ProductPage: React.FC<ProductPageProps> = ({
       </TitleRow>
       <Lede>{current.lede}</Lede>
       <ActionRow>
+        {current.appStore && (
+          <Button
+            href={current.appStore}
+            target="_blank"
+            rel="noopener noreferrer"
+            $variant="primary"
+          >
+            Download on the App Store
+          </Button>
+        )}
         <Button
           href={current.site}
           target="_blank"
           rel="noopener noreferrer"
-          $variant="primary"
+          $variant={current.appStore ? 'secondary' : 'primary'}
         >
           {current.domain}
         </Button>

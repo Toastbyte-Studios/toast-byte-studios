@@ -43,7 +43,7 @@ Each entry carries a `verified` flag indicating whether its copy and figures hav
 | Product     | Key        | Status         | `verified` |
 | ----------- | ---------- | -------------- | ---------- |
 | GitAll      | `gitall`   | Live           | ✅ yes     |
-| ColdBoot    | `coldboot` | In Development | ❌ no      |
+| ColdBoot    | `coldboot` | Live on iOS    | ❌ no      |
 | Alley Admin | `alley`    | In Development | ❌ no      |
 
 **GitAll** ([gitall.app](https://gitall.app) · [repo](https://github.com/Toastbyte-Studios/git-all)) is the one confirmed entry: a free, no-login web tool that merges contribution graphs from GitHub, GitLab, Bitbucket and Gitea/Forgejo into a single heatmap.
