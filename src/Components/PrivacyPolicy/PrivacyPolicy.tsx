@@ -55,20 +55,23 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
         <Paragraph>
           The App and the Site behave very differently, so they are described
           separately below. In short: the App is offline-first and keeps your
-          data on your device, while the Site uses analytics and stores an email
-          address if you choose to give us one.
+          data on your devices, while the Site uses analytics and stores an
+          email address if you choose to give us one.
         </Paragraph>
 
         <SectionTitle>1. The ColdBoot App</SectionTitle>
         <Paragraph>
           ColdBoot has no accounts or ads, and contains no analytics,
           crash-reporting or tracking code. What you create in it stays on your
-          device, including any health details you add to its Medical ID, and we
-          do not collect or sell your personal data. Apple and Google may pass
-          us crash reports and usage statistics if you have chosen to share
-          analytics with developers. When we invite someone to test a beta
-          through TestFlight, Apple shares the name and email address they were
-          invited with, and any feedback they choose to send.
+          devices, including any health details you add to its Medical ID. If
+          you pair an iPhone or iPad with Nearby Sync, ColdBoot sends that data
+          straight to the device you paired with, over Wi-Fi and without the
+          internet, never to us or any other server. We do not collect or sell
+          your personal data. Apple and Google may pass us crash reports and
+          usage statistics if you have chosen to share analytics with
+          developers. When we invite someone to test a beta through TestFlight,
+          Apple shares the name and email address they were invited with, and
+          any feedback they choose to send.
         </Paragraph>
         <Paragraph>
           A few features use free public services when you use them, and send
@@ -189,9 +192,9 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
         <SectionTitle>5. Data Retention</SectionTitle>
         <Paragraph>
           <strong>App data:</strong> because ColdBoot is designed to work
-          offline and store data locally on your device, we do not retain App
-          data on our servers. Uninstalling ColdBoot will remove all locally
-          stored app data.
+          offline and store data locally on your devices, we do not retain App
+          data on our servers. Uninstalling ColdBoot removes its data from that
+          device; a device you synced with keeps its own copy.
         </Paragraph>
         <Paragraph>
           <strong>Email addresses:</strong> we keep a signup address until you
@@ -207,8 +210,8 @@ const PrivacyPolicy: React.FC = (): JSX.Element => {
 
         <SectionTitle>6. Your Rights and Data Deletion</SectionTitle>
         <Paragraph>
-          There is no account to delete. ColdBoot data resides on your device
-          and can be removed by uninstalling the App.
+          There is no account to delete. ColdBoot data resides on your devices
+          and can be removed by uninstalling the App from each of them.
         </Paragraph>
         <Paragraph>
           If you gave us an email address, you can ask us to delete it at any
