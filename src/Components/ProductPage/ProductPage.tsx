@@ -66,14 +66,16 @@ const ProductPage: React.FC<ProductPageProps> = ({
         >
           {current.domain}
         </Button>
-        <Button
-          href={current.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          $variant="secondary"
-        >
-          Source on GitHub
-        </Button>
+        {current.repo && (
+          <Button
+            href={current.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            $variant="secondary"
+          >
+            Source on GitHub
+          </Button>
+        )}
       </ActionRow>
 
       <Columns>
