@@ -21,7 +21,10 @@ import {
  * invocation logs off (wrangler.jsonc). The health section was written
  * against ColdBoot's stores/MedicalIdStore.ts (device only, in backups,
  * shared only from its Share button) and the absence of any HealthKit or
- * Health Connect code; re-check it if either changes.
+ * Health Connect code; re-check it if either changes. Nearby Sync (section
+ * 1) was written against ColdBoot's src/sync (PR 632): what it sends, that
+ * it goes device to device over encrypted peer-to-peer Wi-Fi, and what
+ * stays on each device.
  *
  * @component
  * @returns {JSX.Element} The rendered ColdBoot privacy policy.
@@ -33,7 +36,7 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
         <PageHeader>
           <h1>ColdBoot Privacy Policy</h1>
         </PageHeader>
-        <LastUpdated>Last updated: 14 December 2026</LastUpdated>
+        <LastUpdated>Last updated: 22 December 2026</LastUpdated>
 
         <Paragraph>
           This policy covers the ColdBoot app for iOS and Android, made by
@@ -47,19 +50,34 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
         <Paragraph>
           In short: ColdBoot has no accounts or ads, and contains no analytics,
           crash-reporting or tracking code. What you create stays on your
-          device, including any health details you add to your Medical ID. A few
-          features use free public services when you use them, and send only
-          what those features need. We do not collect or sell your personal
-          data. Apple and Google may pass some information to us, described in
-          section 5.
+          devices, including any health details you add to your Medical ID. If
+          you pair an iPhone or iPad with Nearby Sync, it goes straight to that
+          device, never to us or any other server (section 1). A few features
+          use free public services when you use them, and send only what those
+          features need. We do not collect or sell your personal data. Apple and
+          Google may pass some information to us, described in section 5.
         </Paragraph>
 
-        <SectionTitle>1. What stays on your device</SectionTitle>
+        <SectionTitle>1. What stays on your devices</SectionTitle>
         <Paragraph>
           Your notes, photos and voice logs, checklists, pantry and inventory,
           emergency plan and contacts, Medical ID, GPS trails and waypoints,
-          barometer readings, offline maps and settings are stored only on your
-          device. We have no server copy and cannot see them.
+          barometer readings, offline maps and settings are stored on your
+          device, and nowhere else unless you use Nearby Sync or Backups below.
+          We have no server copy and cannot see them.
+        </Paragraph>
+        <Paragraph>
+          <strong>Nearby Sync</strong> (iPhone and iPad) keeps two of your
+          devices the same once you pair them. Pairing is done side by side: one
+          device shows a code, the other enters it, and both show a number you
+          confirm matches. After that, while ColdBoot is open on both and they
+          are near each other, they send your notes (with their photos and voice
+          logs), checklists, pantry and inventory, emergency plan and contacts,
+          Medical ID, GPS trails and waypoints, bookmarks, trip plan, radio logs
+          and call signs straight to each other, encrypted, over Wi-Fi and
+          without the internet. Nothing goes to us or to any server. Settings,
+          barometer readings, offline maps and rally-point map pictures stay on
+          each device. Unpairing stops it, and each device keeps what it has.
         </Paragraph>
         <Paragraph>
           <strong>Backups</strong> are files you export from Settings and keep
@@ -80,15 +98,17 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           can read them off your phone. Every field is optional.
         </Paragraph>
         <Paragraph>
-          • It is stored only on your device. It is never sent to us or to any
-          of the services in section 4.
+          • It is stored on your device, and on any iPhone or iPad you pair with
+          Nearby Sync (section 1). It is never sent to us or to any of the
+          services in section 4.
           <br />• It is included in the backups you export from Settings, which
           are not encrypted.
-          <br />• Apart from those backups and your device&apos;s own backups
-          (section 1), it leaves your device only if you tap Share on the
-          Medical ID screen, and then it goes only where you send it.
-          <br />• You can remove it at any time from the Medical ID screen.
-          Backups you saved earlier keep their copy.
+          <br />• Apart from Nearby Sync, those backups and your device&apos;s
+          own backups (section 1), it leaves your device only if you tap Share
+          on the Medical ID screen, and then it goes only where you send it.
+          <br />• You can remove it at any time from the Medical ID screen. A
+          synced device removes it too at the next sync, unless it was changed
+          there since. Backups you saved earlier keep their copy.
         </Paragraph>
         <Paragraph>
           ColdBoot does not read from or write to Apple Health or Google Health
@@ -115,6 +135,8 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
           <br />• <strong>Notifications</strong>: trip check-ins and the
           reminders you turn on. They are scheduled on your device; nothing is
           sent to it from a server.
+          <br />• <strong>Local network</strong> (iPhone and iPad): Nearby Sync,
+          to find and talk to your other device. Asked when you first pair.
         </Paragraph>
 
         <SectionTitle>4. Features that go online</SectionTitle>
@@ -203,7 +225,8 @@ const ColdBootPrivacy: React.FC = (): JSX.Element => {
         <SectionTitle>7. Deleting your data</SectionTitle>
         <Paragraph>
           There is no account to delete. Uninstalling ColdBoot removes
-          everything it stored on your device. Delete any backup files you
+          everything it stored on your device. A device you synced with keeps
+          its own copy: delete ColdBoot there too. Delete any backup files you
           exported, and check your device&apos;s own backups, if you want those
           gone too.
         </Paragraph>
