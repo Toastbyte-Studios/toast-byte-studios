@@ -43,7 +43,7 @@ Each entry carries a `verified` flag indicating whether its copy and figures hav
 | Product     | Key        | Status         | `verified` |
 | ----------- | ---------- | -------------- | ---------- |
 | GitAll      | `gitall`   | Live           | ✅ yes     |
-| ColdBoot    | `coldboot` | In Development | ✅ yes     |
+| ColdBoot    | `coldboot` | Live on iOS    | ✅ yes     |
 | Alley Admin | `alley`    | In Development | ❌ no      |
 
 **GitAll** ([gitall.app](https://gitall.app) · [repo](https://github.com/Toastbyte-Studios/git-all)) is a free, no-login web tool that merges contribution graphs from GitHub, GitLab, Bitbucket and Gitea/Forgejo into a single heatmap.
