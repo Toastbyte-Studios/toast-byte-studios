@@ -73,8 +73,10 @@ const RAW_PRODUCTS: Product[] = [
     // only spelling that stands out.
     name: 'ColdBoot',
     dot: '#C4622D',
-    status: 'In Development',
-    kind: 'Preparedness · iOS & Android',
+    // Launch day: Tuesday, January 19, 2027 (US App Store only). The
+    // launch PR changes this to 'Live on iOS'.
+    status: 'Launching Jan 19',
+    kind: 'Preparedness · iPhone & iPad, Android soon',
     domain: 'coldboot.app',
     site: 'https://coldboot.app',
     // No repo: ColdBoot's source is private, so there's no public repo to
@@ -117,8 +119,13 @@ const RAW_PRODUCTS: Product[] = [
       },
     ],
     facts: [
-      { k: 'Platform', v: 'iOS · Android' },
-      { k: 'Price', v: 'Free · one-time Pro unlock' },
+      // Launch facts as Jason set them (go-live checklist): US App Store only
+      // at launch on Jan 19, 2027, and ColdBoot Pro is a one-time $19.99
+      // in-app purchase. The $9.99 founder price (until Feb 18) is left to
+      // coldboot.app, so this page doesn't need a change when it ends.
+      { k: 'Platform', v: 'iPhone · iPad · Android soon' },
+      { k: 'Availability', v: 'US App Store' },
+      { k: 'Price', v: 'Free · Pro $19.99 one-time' },
       { k: 'Connectivity', v: 'Offline-first' },
       { k: 'Account', v: 'Not required' },
     ],
