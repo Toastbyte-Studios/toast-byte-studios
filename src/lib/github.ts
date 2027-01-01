@@ -34,15 +34,25 @@ interface RawGithubRelease {
 }
 
 /**
+ * Splits a catalog `repo` URL into owner and repo. Returns null for a missing
+ * URL, or one that points at an org root rather than a specific repo.
+ */
+const parseRepoUrl = (
+  url: string | undefined,
+): { owner: string; repo: string } | null => {
+  const match = url?.match(REPO_URL_PATTERN);
+  return match ? { owner: match[1], repo: match[2] } : null;
+};
+
+/**
  * Product repos to pull releases from, derived from the product catalog so
  * this list never drifts out of sync with it. A product with no `repo`, or
  * whose `repo` points at the org root rather than a specific repo (no public
  * repo yet), is skipped.
  */
 const PRODUCT_RELEASE_SOURCES: ReleaseSource[] = PRODUCTS.flatMap((product) => {
-  const match = product.repo?.match(REPO_URL_PATTERN);
-  if (!match) return [];
-  return [{ owner: match[1], repo: match[2], product: product.name }];
+  const parsed = parseRepoUrl(product.repo);
+  return parsed ? [{ ...parsed, product: product.name }] : [];
 });
 
 /**
@@ -113,5 +123,33 @@ const fetchReleasePage = async (
   return { releases, hasMore: raw.length === perPage };
 };
 
-export { RELEASE_SOURCES, fetchReleasePage };
+/** A release tag such as 'v1.48.0' or '1.48.0', with the version captured. */
+const VERSION_TAG_PATTERN = /^v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$/;
+
+/**
+ * Fetches the version of a repo's latest release, without the leading 'v'.
+ *
+ * GitHub's "latest" is the newest release that is neither a draft nor a
+ * prerelease. Throws when the request fails (rate limited, no releases, repo
+ * renamed) or the tag isn't a version number, so callers can keep a fallback.
+ */
+const fetchLatestVersion = async (
+  owner: string,
+  repo: string,
+): Promise<string> => {
+  const res = await fetch(
+    `${GITHUB_API}/repos/${owner}/${repo}/releases/latest`,
+  );
+  if (!res.ok) {
+    throw new Error(`GitHub API error for ${repo}: ${res.status}`);
+  }
+  const { tag_name: tag }: { tag_name?: string } = await res.json();
+  const match = tag?.trim().match(VERSION_TAG_PATTERN);
+  if (!match) {
+    throw new Error(`Latest release of ${repo} has no version tag: ${tag}`);
+  }
+  return match[1];
+};
+
+export { RELEASE_SOURCES, fetchReleasePage, fetchLatestVersion, parseRepoUrl };
 export type { GithubRelease, ReleaseSource };

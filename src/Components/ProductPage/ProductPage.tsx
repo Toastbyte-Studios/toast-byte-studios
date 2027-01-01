@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { PRODUCTS } from '../../data/catalog';
+import { useLiveProducts } from '../../lib/useLiveProducts';
 import { SectionLabel, BackLink, Button, Dot } from '../../styles/primitives';
 import {
   Main,
@@ -42,9 +42,10 @@ interface ProductPageProps {
 const ProductPage: React.FC<ProductPageProps> = ({
   productKey,
 }): JSX.Element => {
+  const products = useLiveProducts();
   const current =
-    PRODUCTS.find((product) => product.key === productKey) ?? PRODUCTS[0];
-  const others = PRODUCTS.filter((product) => product.key !== current.key);
+    products.find((product) => product.key === productKey) ?? products[0];
+  const others = products.filter((product) => product.key !== current.key);
   const { embed, screenshot } = current;
   const themes = ['light', 'dark'] as const;
 
