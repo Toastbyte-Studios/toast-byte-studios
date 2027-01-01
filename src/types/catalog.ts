@@ -55,9 +55,19 @@ interface Product {
    * doesn't try to read its releases.
    */
   repo?: string;
+  /**
+   * Last known release version, without a leading 'v'. Only for a product
+   * with a public `repo`: it shows as the "Version" fact and fills `{version}`
+   * in `meta`, and the site replaces it with the repo's latest GitHub release
+   * once that loads. Leave it out and no version is shown or fetched.
+   */
+  version?: string;
   /** One-paragraph summary used on the home index. */
   blurb: string;
-  /** Short meta line, e.g. 'Free · no login · v1.37.1'. */
+  /**
+   * Short meta line, e.g. 'Free · no login · v{version}'. `{status}` and
+   * `{version}` tokens are filled from the fields of the same name.
+   */
   meta: string;
   /** Longer opening paragraph used on the product page. */
   lede: string;

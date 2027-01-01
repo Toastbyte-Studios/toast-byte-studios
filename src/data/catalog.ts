@@ -13,6 +13,12 @@ import type { Product, Principle, Contact } from '../types/catalog';
  * `facts` (as the "Status" row) and into `meta` (wherever a `{status}` token
  * appears) — change `status` here and every place it is displayed updates
  * with it.
+ *
+ * A product with a public `repo` can also carry a `version`: the last known
+ * release. It fills the "Version" fact and any `{version}` token in `meta`,
+ * and the site swaps in the repo's latest GitHub release once it loads (see
+ * `useLiveProducts`). The value here is only the fallback for when GitHub
+ * can't be reached, and what a crawler sees in the prerendered HTML.
  */
 const RAW_PRODUCTS: Product[] = [
   {
@@ -26,7 +32,9 @@ const RAW_PRODUCTS: Product[] = [
     repo: 'https://github.com/Toastbyte-Studios/git-all',
     blurb:
       'Every git contribution graph you have, merged into one heatmap. GitHub, GitLab, Bitbucket and Gitea/Forgejo — side by side or combined.',
-    meta: 'Free · no required login · v1.37.1',
+    // Fallback only: the live version comes from the repo's latest release.
+    version: '1.48.0',
+    meta: 'Free · no required login · v{version}',
     lede: 'Contribution history is scattered across four platforms and none of them will show you the others. GitAll merges them into a single heatmap. See your contributions side by side, or combined into one graph of everything at once.',
     shot: 'screenshot: unified heatmap',
     embed: {
@@ -57,7 +65,6 @@ const RAW_PRODUCTS: Product[] = [
       },
     ],
     facts: [
-      { k: 'Version', v: '1.37.1' },
       { k: 'Price', v: 'Free' },
       { k: 'Platform', v: 'Web' },
       { k: 'Source', v: 'Public' },
@@ -186,14 +193,38 @@ const LEGACY_PRODUCT_KEYS: Record<string, string> = {
   toast: 'coldboot',
 };
 
-const PRODUCTS: Product[] = RAW_PRODUCTS.map((product) => ({
+/**
+ * Threads a product's `status` and `version` into its `meta` tokens and its
+ * facts table, with "Status" first and "Version" (when known) second.
+ */
+const resolveProduct = (
+  product: Product,
+  version: string | undefined = product.version,
+): Product => ({
   ...product,
-  meta: product.meta.replace(/\{status\}/g, () => product.status),
+  version,
+  meta: product.meta
+    .replace(/\{status\}/g, () => product.status)
+    .replace(/\{version\}/g, () => version ?? ''),
   facts: [
     { k: 'Status', v: product.status },
-    ...product.facts.filter((f) => f.k !== 'Status'),
+    ...(version ? [{ k: 'Version', v: version }] : []),
+    ...product.facts.filter((f) => f.k !== 'Status' && f.k !== 'Version'),
   ],
-}));
+});
+
+const PRODUCTS: Product[] = RAW_PRODUCTS.map((product) =>
+  resolveProduct(product),
+);
+
+/**
+ * The product with `key`, re-resolved with a newer `version` (e.g. one read
+ * live from GitHub). Returns undefined for an unknown key.
+ */
+const withVersion = (key: string, version: string): Product | undefined => {
+  const raw = RAW_PRODUCTS.find((product) => product.key === key);
+  return raw && resolveProduct(raw, version);
+};
 
 /** Studio principles shown on the studio page. */
 const PRINCIPLES: Principle[] = [
@@ -239,4 +270,4 @@ const CONTACTS: Contact[] = [
   },
 ];
 
-export { PRODUCTS, PRINCIPLES, CONTACTS, LEGACY_PRODUCT_KEYS };
+export { PRODUCTS, PRINCIPLES, CONTACTS, LEGACY_PRODUCT_KEYS, withVersion };
