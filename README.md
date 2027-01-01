@@ -52,6 +52,8 @@ Each entry carries a `verified` flag indicating whether its copy and figures hav
 
 **Alley Admin** is described in the catalog, but its entry is placeholder copy carried over from the design comp and is flagged `verified: false`. Its prose reads as real, so treat every figure, version string and status line in it as unconfirmed until the flag is flipped. This README deliberately does not repeat those claims.
 
+A product with a public `repo` can also set `version` to its last known release. The product card and details page then show the repo's latest GitHub release, read live in the browser (`src/lib/useLiveProducts.ts`), and fall back to `version` when GitHub can't be reached. GitAll works this way, so its version no longer needs editing by hand. `public/llms.txt` is static, so it links to GitAll's latest release instead of naming a version.
+
 A product with no `repo`, or whose `repo` points at the organisation root rather than a specific repository, is skipped by the changelog and shows no source link.
 
 The old `/product/toast` URL 301-redirects to `/product/coldboot` (see `public/_redirects`), and `#/product/toast` resolves through `LEGACY_PRODUCT_KEYS` in the catalog.

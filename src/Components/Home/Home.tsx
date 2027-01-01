@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 import { PRODUCTS } from '../../data/catalog';
+import { useLiveProducts } from '../../lib/useLiveProducts';
 import EmailCapture from '../EmailCapture/EmailCapture';
 import {
   SectionLabel,
@@ -43,6 +44,8 @@ import {
  * @returns {JSX.Element} The rendered home view.
  */
 const Home: React.FC = (): JSX.Element => {
+  const liveProducts = useLiveProducts();
+
   return (
     <main id="main">
       <Hero>
@@ -100,7 +103,7 @@ const Home: React.FC = (): JSX.Element => {
 
       <ProductsSection id="products">
         <SectionLabel>Products</SectionLabel>
-        {PRODUCTS.map((product) => (
+        {liveProducts.map((product) => (
           <ProductCard key={product.key}>
             <div>
               <ProductHeading>
