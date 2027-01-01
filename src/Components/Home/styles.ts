@@ -214,7 +214,7 @@ const ProductActions = styled.div`
   align-items: flex-start;
 
   @media (max-width: ${BREAKPOINTS.TABLET_LANDSCAPE}) {
-    /* Once the card is a single column these two sit on one line rather
+    /* Once the card is a single column these links sit on one line rather
        than burning two stacked rows on a phone. */
     flex-direction: row;
     align-items: center;
